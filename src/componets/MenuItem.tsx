@@ -1,0 +1,16 @@
+import type { Menu } from '../types/index'
+
+type menuItemProps = {
+  item: Menu
+}
+
+export default function MenuItem({ item }: menuItemProps) {
+  return (
+      <button className='bg-white  border-4 border-black   w-full p-4 m-2 rounded-2xl shadow-md hover:shadow-xl hover:bg-sky-400 transition-all grid grid-cols-2 gap-4'>
+        <p>{item.name}</p>
+        <p className='font-bold col'>${item.price}</p>
+        <p className={`${item.available ? 'text-green-800 font-black' : 'text-orange-600 font-black'}`}>{item.available ? 'Available' : 'Sold Out'}</p>
+      </button>
+  )
+}
+

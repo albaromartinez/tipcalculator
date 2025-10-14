@@ -4,3 +4,7 @@ export type Menu= {
   price: number;
   available: boolean;
 }
+
+export type OrderItem = Menu & {
+  quantity: number;
+}

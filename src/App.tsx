@@ -1,6 +1,9 @@
 import { menu } from './data/menu_data'
 import MenuItem from './componets/MenuItem'
+import useOrder from './hoks/useOrder'
+
 function App() {
+  const { addItem } = useOrder();
 
   return (
     <>
@@ -17,6 +20,7 @@ function App() {
             <MenuItem
               key={item.id}
               item={item}
+              addItem={addItem}
             />
           ))}
         </div>

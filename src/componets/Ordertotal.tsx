@@ -5,9 +5,11 @@ import { useCallback, useMemo } from "react";
 type OrderTotalProps = {
     order: OrderItem[]
     tip: number
+    saveOrder: () => void;
+    clearOrder: () => void;
 }
 
-export default function Ordertotal({ order = [], tip}: OrderTotalProps) {
+export default function Ordertotal({ order = [], tip, saveOrder, clearOrder }: OrderTotalProps) {
     const subtotal = useCallback(() => {
         return order.reduce((acc, item) => acc + item.price * item.quantity, 0);
     }, [order]);
@@ -15,7 +17,7 @@ export default function Ordertotal({ order = [], tip}: OrderTotalProps) {
     const tipAmount = useCallback(() => {
         return subtotal() * tip;
     }, [subtotal, tip]);
-    
+
     const total = useMemo(() => {
         return subtotal() + tipAmount();
     }, [subtotal, tipAmount]);
@@ -38,7 +40,16 @@ export default function Ordertotal({ order = [], tip}: OrderTotalProps) {
                 </p>
 
             </div>
-            <button className="bg-blue-500 text-white py-2 px-4 rounded mt-4 hover:bg-blue-600">Calc</button>
+            <button
+                className="w-full mt-10 p-2 text-white uppercase font-black bg-blue-500 hover:bg-blue-600 disabled:opacity-0"
+                onClick={() => saveOrder()}
+                disabled={order.length === 0}
+            >Save Order</button>
+            <button
+                className="w-full mt-4 p-2 text-white uppercase font-black bg-red-500 hover:bg-red-600 disabled:opacity-0"
+                onClick={() => clearOrder()}
+                disabled={order.length === 0}
+            >Clear</button>
         </>
     );
 }

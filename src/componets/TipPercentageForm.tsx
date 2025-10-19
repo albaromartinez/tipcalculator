@@ -22,7 +22,7 @@ type TipPercentageFormProps = {
     setTip: React.Dispatch<React.SetStateAction<number>>
 }
 
-export default function TipPercentageForm({ tip, setTip }: TipPercentageFormProps) {
+export default function TipPercentageForm({ tip, setTip, }: TipPercentageFormProps) {
 
     return (
         <>
@@ -33,7 +33,8 @@ export default function TipPercentageForm({ tip, setTip }: TipPercentageFormProp
                         <div key={option.id} className="flex gap-2">
                             <input
                                 type="radio" id={option.id} name="tip" value={option.value}
-                                onClick={() => setTip(option.value)}
+                                onChange={() => setTip(option.value)}
+                                checked={tip === option.value}
                                 />
                             <label htmlFor={option.id}>{option.label}</label>
                         </div>

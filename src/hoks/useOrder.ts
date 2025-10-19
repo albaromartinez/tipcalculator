@@ -11,7 +11,7 @@ export default function useOrder() {
       alert("This item is not available.");
       return;
     }
-    
+
     const itemExists = order.find((orderItem) => orderItem.id === item.id); // Check if item exists in order
 
     if (itemExists) {
@@ -32,5 +32,13 @@ export default function useOrder() {
     const updatedOrder = order.filter((orderItem) => orderItem.id !== itemId);
     setOrder(updatedOrder);
   };
-  return { order, addItem, removeItem, tip, setTip };
+
+  const saveOrder: () => void = () => {
+    console.log("Order saved:", order);
+  }
+const clearOrder: () => void = () => {
+    setOrder([]);
+    setTip(0);
+  }
+  return { order, addItem, removeItem, tip, setTip, saveOrder, clearOrder };
 }

@@ -6,7 +6,7 @@ import Ordertotal from './componets/Ordertotal';
 import TipPercentageForm from './componets/TipPercentageForm';
 
 function App() {
-  const {order, addItem, removeItem, tip, setTip } = useOrder();
+  const { order, addItem, removeItem, tip, setTip, saveOrder, clearOrder } = useOrder();
 
   return (
     <>
@@ -27,20 +27,28 @@ function App() {
             />
           ))}
         </div>
-
         <div className=' bg-green-500 p-10 '>
-          <Consumption
-            order={order}
-            removeItem={removeItem}
-          />
-          <TipPercentageForm
-            tip={tip}
-            setTip={setTip}
-          />
-          <Ordertotal
-              order={order}
-              tip={tip}
-          />
+        {
+          order.length > 0 ? (
+            <>
+
+                <Consumption
+                  order={order}
+                  removeItem={removeItem}
+                />
+                <TipPercentageForm
+                  tip={tip}
+                  setTip={setTip}
+                />
+                <Ordertotal
+                  order={order}
+                  tip={tip}
+                  saveOrder={saveOrder}
+                  clearOrder={clearOrder}
+                />
+            </>
+          ) : <p className='text-center h-auto'>No items in the order</p>
+        }
         </div>
       </main>
     </>

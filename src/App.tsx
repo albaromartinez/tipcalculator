@@ -1,9 +1,12 @@
 import { menu } from './data/menu_data'
 import MenuItem from './componets/MenuItem'
 import useOrder from './hoks/useOrder'
+import Consumption from './componets/Consumption'
+import Ordertotal from './componets/Ordertotal';
+import TipPercentageForm from './componets/TipPercentageForm';
 
 function App() {
-  const { addItem } = useOrder();
+  const {order, addItem, removeItem, tip, setTip } = useOrder();
 
   return (
     <>
@@ -13,8 +16,8 @@ function App() {
         </h1>
       </header>
 
-      <main className='max-w-7lx mx-auto my-10 grid md:grid-cols-2'>
-        <div className=''>
+      <main className='max-w-7lx mx-auto grid md:grid-cols-2 bg-amber-300'>
+        <div className=' bg-red-500 p-10 '>
           <h2 className=' text-3xl text-center font-black mb-10'>Menu</h2>
           {menu.map(item => (
             <MenuItem
@@ -25,8 +28,19 @@ function App() {
           ))}
         </div>
 
-        <div className=''>
-          <h2 className='text-3xl text-center font-black'>Consumo</h2>
+        <div className=' bg-green-500 p-10 '>
+          <Consumption
+            order={order}
+            removeItem={removeItem}
+          />
+          <TipPercentageForm
+            tip={tip}
+            setTip={setTip}
+          />
+          <Ordertotal
+              order={order}
+              tip={tip}
+          />
         </div>
       </main>
     </>

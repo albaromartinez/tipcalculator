@@ -24,7 +24,7 @@ export default function Ordertotal({ order = [], tip, saveOrder, clearOrder }: O
 
     return (
         <>
-            <div className="space-y-3 ">
+            <div className="space-y-3 mt-2">
                 <h3 className="font-black text-2xl">Tips and Order Total</h3>
                 <p>
                     Subtotal:
@@ -36,7 +36,7 @@ export default function Ordertotal({ order = [], tip, saveOrder, clearOrder }: O
                 </p>
                 <p>
                     Total:
-                    <span className="font-bold"> {formatCurrency(total)}</span>
+                    <span className="font-bold text-2xl"> {formatCurrency(total)}</span>
                 </p>
 
             </div>

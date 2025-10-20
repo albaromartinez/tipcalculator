@@ -10,14 +10,14 @@ function App() {
 
   return (
     <>
-      <header className="bg-amber-400 py-4 ">
+      <header className="bg-sky-400 py-6 ">
         <h1 className="text-4xl text-center font-bold ">
           Tip Calculator
         </h1>
       </header>
 
-      <main className='max-w-7lx mx-auto grid md:grid-cols-2 bg-amber-300'>
-        <div className=' bg-red-500 p-10 '>
+      <main className='max-w-7lx mx-auto grid md:grid-cols-2 bg-gray-100'>
+        <div className=' p-10 '>
           <h2 className=' text-3xl text-center font-black mb-10'>Menu</h2>
           {menu.map(item => (
             <MenuItem
@@ -27,30 +27,34 @@ function App() {
             />
           ))}
         </div>
-        <div className=' bg-green-500 p-10 '>
-        {
-          order.length > 0 ? (
-            <>
-
+        <div className='  p-10 '>
+          {
+            order.length > 0 ? (
+              <>
                 <Consumption
                   order={order}
                   removeItem={removeItem}
                 />
-                <TipPercentageForm
-                  tip={tip}
-                  setTip={setTip}
-                />
-                <Ordertotal
-                  order={order}
-                  tip={tip}
-                  saveOrder={saveOrder}
-                  clearOrder={clearOrder}
-                />
-            </>
-          ) : <p className='text-center h-auto'>No items in the order</p>
-        }
+                <div className="max-w-md mx-auto flex flex-col gap-4 ">
+                  <TipPercentageForm
+                    tip={tip}
+                    setTip={setTip}
+                  />
+                  <Ordertotal
+                    order={order}
+                    tip={tip}
+                    saveOrder={saveOrder}
+                    clearOrder={clearOrder}
+                  />
+                </div>
+              </>
+            ) : <p className='text-center h-auto'>No items in the order</p>
+          }
         </div>
       </main>
+      <footer>
+      <p className="text-center p-4 bg-gray-200">© 2024 Tip Calculator. All rights reserved AJMC.</p>
+      </footer>
     </>
   )
 }

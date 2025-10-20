@@ -26,7 +26,7 @@ export default function TipPercentageForm({ tip, setTip, }: TipPercentageFormPro
 
     return (
         <>
-            <div className="space-y-3 ">
+            <div className=" space-y-3 mt-4">
                 <h3 className="font-black text-2xl">Tip Percentage</h3>
                 <form className="flex gap-4">
                     {tipOptions.map(option => (
